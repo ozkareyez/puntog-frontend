@@ -1,0 +1,73 @@
+# robots.txt para puntogsexshop.com
+# Última actualización: Enero 2026
+
+User-agent: *
+
+# Permitir rastreo de todo el sitio
+Allow: /
+
+# Bloquear áreas administrativas y privadas
+Disallow: /admin/
+Disallow: /panel/
+Disallow: /dashboard/
+Disallow: /api/
+Disallow: /wp-admin/
+Disallow: /wp-login.php
+
+# Bloquear procesos de usuario y sesiones
+Disallow: /carrito/
+Disallow: /checkout/
+Disallow: /pago/
+Disallow: /mi-cuenta/
+Disallow: /login/
+Disallow: /registro/
+Disallow: /perfil/
+Disallow: /pedidos/
+Disallow: /orden/
+Disallow: /checkout/
+Disallow: /cart/
+
+# Bloquear parámetros de búsqueda y filtros
+Disallow: /*?q=
+Disallow: /*?search=
+Disallow: /*?filter=
+Disallow: /*?sort=
+Disallow: /*?order=
+Disallow: /*?page=
+Disallow: /*?s=
+Disallow: /*?product=
+
+# Permitir bots legítimos
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+# Bloquear bots de scraping
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: SemrushBot
+Disallow: /
+
+User-agent: MJ12bot
+Disallow: /
+
+User-agent: DotBot
+Disallow: /
+
+User-agent: YandexBot
+Disallow: /
+
+# Sitemap - USAR EL NUEVO FORMATO .TXT
+Sitemap: https://puntogsexshop.com/sitemap-2026.txt
+
+# Instrucciones para crawl (opcional)
+# Crawl-delay: 1

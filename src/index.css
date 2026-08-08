@@ -1,0 +1,244 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =======================
+   CONFIGURACIÓN GLOBAL
+======================= */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #faf8f6;
+  font-family: "Montserrat", system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  color: #1c1917;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  margin: 0;
+  padding: 0;
+}
+
+::selection {
+  background: #ffe8ee;
+  color: #c21141;
+}
+
+header {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+/* Elimina espacio después del header */
+main,
+section,
+.container {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+/* =======================
+   SCROLLBAR (WEBKIT)
+======================= */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f5f2ef;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #fb7599, #e11d48);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #c21141;
+}
+
+/* =======================
+   UTILIDADES GENERALES
+======================= */
+.container-max {
+  @apply max-w-7xl mx-auto px-5;
+}
+
+.glass-light {
+  @apply bg-white/70 backdrop-blur-xl border border-white/60;
+}
+
+.card-surface {
+  @apply bg-white rounded-2xl border border-gray-100 shadow-soft;
+}
+
+/* =======================
+   TIPOGRAFÍA / SECTION HEADER
+======================= */
+.section-eyebrow {
+  @apply inline-flex items-center gap-2 px-4 py-1.5 rounded-full
+    bg-brand-50 border border-brand-100 text-brand-700
+    text-xs font-semibold uppercase tracking-[0.14em];
+}
+
+.section-title {
+  @apply text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-ink;
+}
+
+.section-title .accent,
+.serif-accent {
+  @apply font-display italic font-semibold tracking-tight;
+}
+
+.section-title .accent {
+  @apply bg-gradient-to-r from-brand-600 via-brand-500 to-brand-600 bg-clip-text text-transparent;
+}
+
+.section-sub {
+  @apply text-gray-500 text-sm md:text-base max-w-2xl mx-auto leading-relaxed;
+}
+
+/* =======================
+   BOTONES
+======================= */
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl
+    font-semibold text-white
+    bg-gradient-to-r from-brand-600 to-brand-700
+    hover:from-brand-700 hover:to-brand-800
+    shadow-brand hover:shadow-lg hover:-translate-y-0.5
+    transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed;
+}
+
+.btn-outline {
+  @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl
+    font-semibold text-brand-700
+    bg-white border-2 border-brand-200
+    hover:border-brand-600 hover:bg-brand-50
+    transition-all duration-300;
+}
+
+/* =======================
+   INPUTS / FORMULARIOS
+======================= */
+.input-field {
+  @apply w-full rounded-xl border border-gray-200 bg-white px-4 py-2.5
+    text-gray-800 placeholder-gray-400
+    focus:outline-none focus:ring-2 focus:ring-brand-500/40 focus:border-brand-500
+    transition;
+}
+
+.input-admin {
+  @apply w-full border border-gray-300 rounded-lg px-3 py-2
+    focus:outline-none focus:ring-2 focus:ring-brand-600
+    text-gray-800 placeholder-gray-400;
+}
+
+/* =======================
+   BADGES / LABELS
+======================= */
+.badge-brand {
+  @apply inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold
+    bg-brand-50 text-brand-700 border border-brand-200;
+}
+
+/* =======================
+   MODALES / DRAWERS
+======================= */
+.overlay {
+  @apply fixed inset-0 bg-black/40 backdrop-blur-sm z-40;
+}
+
+.drawer {
+  @apply fixed top-0 right-0 h-full w-full sm:w-[420px]
+    bg-white z-50 flex flex-col shadow-2xl;
+}
+
+.modal {
+  @apply relative w-full max-w-md rounded-2xl bg-white
+    p-6 shadow-2xl;
+}
+
+/* =======================
+   TABLAS ADMIN
+======================= */
+.table-wrapper {
+  @apply overflow-x-auto rounded-xl border border-gray-200 bg-white;
+}
+
+.table {
+  @apply w-full text-sm text-gray-700;
+}
+
+.table th {
+  @apply p-3 text-left bg-gray-50 text-gray-500;
+}
+
+.table td {
+  @apply p-3 border-t border-gray-100;
+}
+
+/* =======================
+   ANIMACIONES SUAVES
+======================= */
+.fade-in {
+  animation: fadeIn 0.4s ease-out both;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =======================
+   PRINT (ORDEN SERVICIO)
+======================= */
+@media print {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background: white !important;
+    color: black !important;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  .print-area,
+  .print-area * {
+    visibility: visible;
+  }
+
+  .print-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    padding: 24px;
+    background: white !important;
+    color: black !important;
+  }
+
+  .print-area * {
+    box-shadow: none !important;
+    background: transparent !important;
+  }
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

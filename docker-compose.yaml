@@ -1,0 +1,50 @@
+services:
+    m3d9hsdozewjhkr7hbxjtef0-181851915830:
+        image: 'm3d9hsdozewjhkr7hbxjtef0:0e069aa78e23aa7264b0e8b57787a74a8ea0bdd4'
+        container_name: m3d9hsdozewjhkr7hbxjtef0-181851915830
+        restart: unless-stopped
+        expose:
+            - '3000'
+        networks:
+            coolify:
+                aliases:
+                    - m3d9hsdozewjhkr7hbxjtef0-181851915830
+        mem_limit: '0'
+        memswap_limit: '0'
+        mem_swappiness: 60
+        mem_reservation: '0'
+        cpus: 0.0
+        cpu_shares: 1024
+        env_file:
+            - .env
+        labels:
+            - traefik.enable=true
+            - traefik.http.middlewares.gzip.compress=true
+            - traefik.http.middlewares.redirect-to-https.redirectscheme.scheme=https
+            - traefik.http.routers.http-0-m3d9hsdozewjhkr7hbxjtef0.entryPoints=http
+            - traefik.http.routers.http-0-m3d9hsdozewjhkr7hbxjtef0.middlewares=gzip
+            - 'traefik.http.routers.http-0-m3d9hsdozewjhkr7hbxjtef0.rule=Host(`m3d9hsdozewjhkr7hbxjtef0.72.62.170.96.sslip.io`) && PathPrefix(`/`)'
+            - traefik.http.routers.http-0-m3d9hsdozewjhkr7hbxjtef0.service=http-0-m3d9hsdozewjhkr7hbxjtef0
+            - traefik.http.services.http-0-m3d9hsdozewjhkr7hbxjtef0.loadbalancer.server.port=3000
+            - 'caddy_0.encode=zstd gzip'
+            - 'caddy_0.handle_path.0_reverse_proxy={{upstreams 3000}}'
+            - 'caddy_0.handle_path=/*'
+            - caddy_0.header=-Server
+            - 'caddy_0.try_files={path} /index.html /index.php'
+            - 'caddy_0=http://m3d9hsdozewjhkr7hbxjtef0.72.62.170.96.sslip.io'
+            - caddy_ingress_network=coolify
+            - coolify.managed=true
+            - coolify.version=4.0.0-beta.469
+            - coolify.applicationId=2
+            - coolify.type=application
+            - coolify.name=m3d9hsdozewjhkr7hbxjtef0
+            - coolify.resourceName=ozkareyezpuntogmain-m3d9hsdozewjhkr7hbxjtef0
+            - coolify.projectName=my-first-project
+            - coolify.serviceName=ozkareyezpuntogmain-m3d9hsdozewjhkr7hbxjtef0
+            - coolify.environmentName=production
+            - coolify.pullRequestId=0
+networks:
+    coolify:
+        external: true
+        name: coolify
+        attachable: true
